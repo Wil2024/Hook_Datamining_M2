@@ -85,7 +85,7 @@ with st.sidebar:
                 df_logs = pd.DataFrame(logs)
                 st.dataframe(df_logs.tail(5), use_container_width=True)
                 
-                ## Generar archivo Excel en memoria con columnas autoajustadas
+                # Generar archivo Excel en memoria con columnas autoajustadas
                 buffer = io.BytesIO()
                 with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
                     df_logs.to_excel(writer, index=False, sheet_name="Eventos_Web")
@@ -93,6 +93,16 @@ with st.sidebar:
                     for col in worksheet.columns:
                         max_len = max(len(str(cell.value or "")) for cell in col) + 3
                         worksheet.column_dimensions[col[0].column_letter].width = min(max_len, 45)
+                
+                st.download_button(
+                    label="📥 Descargar Dataset en Excel (.xlsx)",
+                    data=buffer.getvalue(),
+                    file_name=f"dataset_datamining_{datetime.now().strftime('%H%M')}.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True
+                )
+            else:
+                st.info("Aún no hay interacciones registradas.")
 
 # --- INTERFAZ PRINCIPAL DE LA TIENDA ---
 st.title("🛒 TechStore Interactive")
