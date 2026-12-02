@@ -149,3 +149,4 @@ for idx, prod in enumerate(filtered_products):
                 log_event("agregar_carrito", item_name=prod["name"], category=prod["cat"], price=prod["price"])
                 st.toast(f"Agregaste {prod['name']}")
                 st.rerun()
+ 
