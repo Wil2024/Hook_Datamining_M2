@@ -85,16 +85,14 @@ with st.sidebar:
                 df_logs = pd.DataFrame(logs)
                 st.dataframe(df_logs.tail(5), use_container_width=True)
                 
-                # Generar archivo Excel en memoria
-                buffer = io.BytesIO()
-                with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
-                    df_logs.to_excel(writer, index=False, sheet_name="Eventos_Web")
-                
+                # Generar archivo CSV en memoria (no requiere openpyxl)
+                csv_data = df_logs.to_csv(index=False).encode("utf-8-sig")
+
                 st.download_button(
-                    label="📥 Descargar Dataset en Excel (.xlsx)",
-                    data=buffer.getvalue(),
-                    file_name=f"dataset_datamining_{datetime.now().strftime('%H%M')}.xlsx",
-                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    label="📥 Descargar Dataset en CSV (.csv)",
+                    data=csv_data,
+                    file_name=f"dataset_datamining_{datetime.now().strftime('%H%M')}.csv",
+                    mime="text/csv",
                     use_container_width=True
                 )
             else:
